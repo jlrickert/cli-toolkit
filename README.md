@@ -32,6 +32,24 @@ clock/logger/stream/hasher.
 - `Stream` model for stdin/stdout/stderr with TTY/piped metadata.
 - Path/file helpers (`ResolvePath`, `AbsPath`, `AtomicWriteFile`, `Glob`, etc.).
 
+### Credential Broker (`broker`)
+
+One process holds a credential in memory and uses it for other programs of the
+same user, without handing it over: the pattern of an SSH agent, for HTTP.
+
+- `Server` forwards requests from a private socket to one upstream server and
+  attaches the credential on the way out. A `Policy` answers `Allow`, `Deny` or
+  `Ask` for each request.
+- `Ask` waits for the person: `Dialog()` shows a dialog of the operating system
+  (macOS, Linux with zenity or kdialog, Windows), `Terminal(in, out)` asks in
+  the broker's own terminal, and `First(...)` uses the first that is available.
+- `Listen(path)` makes the socket for the user alone, and `Transport(path)` is
+  an `http.RoundTripper` that sends an HTTP client's requests through it.
+- `Harden()` asks the system to keep other processes of the same user out of
+  the broker's memory (Linux and macOS).
+
+The package documentation says what this protects and what it does not.
+
 ### App Paths (`appctx`)
 
 - `AppPaths` struct for repository and platform-scoped app roots.

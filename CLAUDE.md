@@ -63,6 +63,13 @@ lg := rt.Logger()                                  // Access logger
   - `Runtime` as the main dependency hub
   - `Stream` struct modeling stdin/stdout/stderr
 
+- **`broker/`**: A credential broker, in the pattern of an SSH agent for HTTP
+  - `Server` forwards requests from a user-only Unix socket to one upstream
+    and attaches a credential only it holds; a `Policy` allows, denies, or
+    asks the person through an `Approver` (OS dialog or terminal)
+  - `Listen`, `Transport`, `Probe` for the socket; `Harden` for the process
+  - Never show a caller's own words in a prompt: `Describe` reads the request
+
 - **`appctx/`**: Application path management
   - `AppPaths` struct holding repository root and platform-scoped paths
     (config, data, state, cache)
