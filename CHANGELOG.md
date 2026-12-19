@@ -1,8 +1,17 @@
+## [1.5.3] - 2026-12-19
+
+### 🚀 Features
+
+- *(broker)* Hold a credential and forward HTTP for other programs
 ## [1.5.2] - 2026-05-26
 
 ### 🚀 Features
 
 - *(runtime)* Add HostPath for jail-aware host path translation
+
+### 📚 Documentation
+
+- *(release)* Update changelog for v1.5.2
 ## [1.5.1] - 2026-04-27
 
 ### 🚀 Features
